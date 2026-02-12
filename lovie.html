@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY LOVE, MY LOVE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Global ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Press Start 2P', cursive;
+    overflow-x:hidden;
+    color:#4c1d95;
+    min-height:100vh;
+    background: linear-gradient(90deg,#f3e8ff,#e9d5ff,#d8b4fe,#c084fc,#d8b4fe,#f3e8ff);
+    background-size:400% 100%;
+    animation: bgMove 18s linear infinite;
+    font-size:12px; /* mobile base font */
+}
+
+@keyframes bgMove{
+    0%{background-position:0%;}
+    100%{background-position:100%;}
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at 50% 30%, rgba(255,255,255,0.4), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+}
+
+/* ===== Clouds ===== */
+.pixel-cloud{
+    position:fixed;
+    width:80px;
+    height:25px;
+    background:#ffffff;
+    box-shadow:
+        15px 0 #ffffff,
+        30px 0 #ffffff,
+        45px 0 #ffffff,
+        8px -15px #ffffff,
+        22px -20px #ffffff,
+        38px -15px #ffffff,
+        15px 15px #ffffff,
+        30px 15px #ffffff;
+    opacity:0.6;
+    animation: moveCloud linear infinite;
+    image-rendering: pixelated;
+    z-index:0;
+}
+
+@keyframes moveCloud{
+    from{ transform:translateX(-200px); }
+    to{ transform:translateX(110vw); }
+}
+
+/* ===== Hearts ===== */
+.pixel-heart{
+    position:fixed;
+    width:10px;
+    height:10px;
+    background:#a855f7;
+    box-shadow:
+        10px 0 #a855f7,
+        0 10px #a855f7,
+        10px 10px #a855f7,
+        20px 10px #a855f7,
+        10px 20px #a855f7;
+    animation: floatUp 12s linear infinite;
+    opacity:0.6;
+    z-index:0;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* ===== Layout ===== */
+.container{
+    text-align:center;
+    padding:60px 15px;
+    position:relative;
+    z-index:2;
+}
+
+.main-title{
+    font-size:40px;
+    line-height:1.2em;
+    color:#6b21a8;
+    animation: glow 2s ease-in-out infinite alternate;
+    text-shadow:4px 4px #ffffff;
+}
+
+@keyframes glow{
+    from{ text-shadow:4px 4px #ffffff; }
+    to{ text-shadow:6px 6px #ffffff, 0 0 20px #c084fc; }
+}
+
+p{
+    font-size:12px;
+    margin-top:20px;
+    line-height:1.5em;
+}
+
+/* ===== Sections ===== */
+.section{
+    position:relative;
+    z-index:2;
+    margin:40px auto;
+    width:95%;
+    padding:25px;
+    border:4px solid #7e22ce;
+    background:#f5edffdd;
+    backdrop-filter:blur(6px);
+}
+
+/* ===== Gallery ===== */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+    margin-top:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border:3px solid #9333ea;
+    image-rendering:pixelated;
+    transition:0.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+/* ===== Spotify Button ===== */
+.spotify{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 20px;
+    background:#9333ea;
+    color:white;
+    text-decoration:none;
+    border:3px solid #6b21a8;
+    transition:0.3s;
+    font-size:10px;
+}
+
+.spotify:hover{
+    background:#7e22ce;
+}
+
+/* ===== Letter ===== */
+.letter-box{
+    margin-top:20px;
+    padding:15px;
+    border:3px dashed #9333ea;
+    background:#ede9fe;
+    cursor:pointer;
+    transition:0.4s;
+    font-size:10px;
+}
+
+.letter-box:hover{
+    background:#e9d5ff;
+}
+
+.hidden-letter{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height 1s ease;
+    margin-top:15px;
+    font-size:10px;
+    line-height:1.5em;
+}
+
+.show{
+    max-height:400px;
+}
+
+/* ===== Music Button ===== */
+.music-btn{
+    position:fixed;
+    top:15px;
+    right:15px;
+    z-index:5;
+    padding:8px 12px;
+    background:#9333ea;
+    color:white;
+    border:2px solid #6b21a8;
+    font-family:'Press Start 2P', cursive;
+    font-size:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.music-btn:hover{
+    background:#7e22ce;
+}
+
+/* ===== Footer ===== */
+footer{
+    margin:40px 0;
+    font-size:10px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+/* ===== Responsive adjustments ===== */
+@media(max-width:400px){
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .main-title{
+        font-size:28px;
+    }
+
+    .section{
+        padding:15px;
+    }
+
+    .spotify{
+        padding:10px 15px;
+        font-size:9px;
+    }
+
+    .letter-box, .hidden-letter{
+        font-size:9px;
+    }
+
+    .music-btn{
+        padding:6px 10px;
+        font-size:8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="Lana Del Rey - Chemtrails Over The Country Club (Lyrics).mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn" onclick="toggleMusic()">Play Music</button>
+
+<div class="container">
+    <h1 class="main-title">WELCOME, LOVE! <br>HAPPY HEARTS DAY!</h1>
+    <p>A website made just for you, my love</p>
+</div>
+
+<div class="section">
+    <h1>READ THE WORDS FROM MY HEART, BEBI</h1>
+
+    <div class="letter-box" onclick="openLetter()">
+        CLICK TO OPEN MY HEART (ayyy)
+    </div>
+
+    <div id="letter" class="hidden-letter">
+        My Love, I love you so so much!
+        Happy Valentine's Day, Bebi!
+        This is our 2nd Valentine's Day together.
+        I'm very happy and grateful on how far we've come.
+        <br><br>
+        Please help me—help us sustain this relationship.
+        We'll always pray for whatever may come, my love.
+        Let's be a motivation, and inspiration for each other.
+        <br><br>
+        I couldn't wish for any more Ondoy in my life—you are already perfect.
+        Thank you for always loving me unconditionally. Thank you for guiding me to think about the other aspects of life.
+        <br><br>
+        If I had to be reborn, I would choose you in any universe over and over again, in every lifetime.
+        Let's make this story last, baby. I LOVE YOU ALWAYS IN ALL WAYS.
+        <br><br>
+        Forever, my love. 
+        <br>
+        Happy Hearts Day, my everything! My Heart belongs to you.
+    </div>
+</div>
+
+<div class="section">
+    <h1>PHOTOS OF ME AND YOU, LOVELOVE</h1>
+
+    <div class="gallery">
+        <img src="1.jpg">
+        <img src="2.jpg">
+        <img src="3.jpg">
+        <img src="4.jpg">
+        <img src="5.jpg">
+        <img src="6.jpg">
+        <img src="7.jpg">
+        <img src="8.jpg">
+        <img src="9.jpg">
+        <img src="10.jpg">
+        <img src="11.jpg">
+        <img src="12.jpg">
+        <img src="13.jpg">
+        <img src="14.jpg">
+        <img src="15.jpg">
+    </div>
+
+    <a href="https://open.spotify.com/track/4PvL6AkEVFu9hO2GetixZg" target="_blank" class="spotify">
+        OPEN SPOTIFY 
+    </a>
+</div>
+
+<footer>
+    MADE WITH LAVENDER PIXELS 💜
+</footer>
+
+<script>
+/* ===== Hearts ===== */
+for(let i=0;i<20;i++){
+    let heart=document.createElement("div");
+    heart.className="pixel-heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(8+Math.random()*10)+"s";
+    document.body.appendChild(heart);
+}
+
+/* ===== Clouds ===== */
+for(let i=0;i<5;i++){
+    let cloud=document.createElement("div");
+    cloud.className="pixel-cloud";
+    cloud.style.top=(5+Math.random()*40)+"%";
+    cloud.style.animationDuration=(40+Math.random()*40)+"s";
+    cloud.style.opacity=0.4+Math.random()*0.3;
+    document.body.appendChild(cloud);
+}
+
+/* ===== Letter Toggle ===== */
+function openLetter(){
+    document.getElementById("letter").classList.toggle("show");
+}
+
+/* ===== Music Toggle ===== */
+function toggleMusic(){
+    const music = document.getElementById('bgMusic');
+    const btn = document.querySelector('.music-btn');
+    if(music.paused){
+        music.play();
+        btn.textContent = "STOP LANA";
+    } else {
+        music.pause();
+        btn.textContent = "PLAY LANA";
+    }
+}
+</script>
+
+</body>
+</html>
